@@ -4,6 +4,16 @@
 
 FitnessHub is a subscription fitness platform that has grown quickly but loses many customers in their first few months. This report answers three questions for the executive team: when customers cancel, how much subscription revenue to expect over the next 12 months, and how long the 2024 and 2025 cohorts take to pay back their acquisition cost.
 
+## At a glance
+
+| | |
+|---|---|
+| **Goal** | Tell FitnessHub's executives when customers cancel, how much subscription revenue to expect next year, and when each cohort pays back its acquisition cost. |
+| **Method** | Power BI star model (`customers`, `transactions`, `dim_date`) on 9,300 customers and 64,979 transactions; cohort retention matrix, Power BI forecast (12 months, seasonality 12, 95% CI), cumulative LTV vs. Total CAC; Python scripts in `analysis/` verify the figures. |
+| **Findings** | • Retention drops from 78.01% (month 2) to **50.01%** (month 3), the largest drop in the lifecycle<br>• Forecast: **$2,682,598** subscription revenue Feb 2026 – Jan 2027 (95% range $2,367,533 – $2,997,666)<br>• 2024 and 2025 cohorts both break even in their 12th calendar month (Dec 2024, Dec 2025); an average customer pays back CAC by month 4 (2024) / month 5 (2025) |
+| **Screenshot** | ![Customer Cohort](screenshots/cohort_analysis.png) |
+| **How to run** | Open `report.pbix` in Power BI Desktop. To verify the numbers: `pip install pandas openpyxl matplotlib`, then run the scripts in `analysis/` from inside that folder. |
+
 ## Dataset
 
 | Sheet | Rows | Notes |
